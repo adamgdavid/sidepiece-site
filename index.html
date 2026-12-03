@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Content Security Policy. The sha256 values are hashes of the three inline <script> blocks below;
+     editing any of those scripts changes its hash and the browser will refuse to run it until the
+     hash here is updated (the console names the new one). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https://sidepiecesc.goatcounter.com; upgrade-insecure-requests; script-src 'self' https://cdn.jsdelivr.net https://gc.zgo.at 'sha256-ILQtwvXAhMQK9gnlYXpLw05/ZFCzkgloTJM9a0DWqqg=' 'sha256-FjZy587N+5gNQ4a3xHuEsO7f3PxRVL3FJFgmYUwbeqc=' 'sha256-yjGdGPgg0jsHBXc9kjZXgL9iq8VcaO7q2xirsv+PJaY='; connect-src https://join.sidepiecesc.com https://assets.mailerlite.com https://sidepiecesc.goatcounter.com; form-action https://assets.mailerlite.com">
 <title>Sidepiece | Hand roll bar in Santa Cruz</title>
-<meta name="description" content="Sidepiece is a made-to-order hand roll bar at Madson Wines in Santa Cruz. Thursdays and Fridays, 5 PM till sold out.">
+<meta name="description" content="Sidepiece is a made-to-order hand roll bar in Santa Cruz. Mondays and Tuesdays at Ulterior, Thursdays and Fridays at Madson Wines. 5 PM till sold out.">
 <link rel="canonical" href="https://sidepiecesc.com/">
 <meta name="theme-color" content="#CFC5A6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +17,7 @@
 <meta property="og:site_name" content="Sidepiece">
 <meta property="og:url" content="https://sidepiecesc.com/">
 <meta property="og:title" content="Sidepiece | Hand roll bar in Santa Cruz">
-<meta property="og:description" content="Made-to-order hand rolls at Madson Wines. Thursdays and Fridays, 5 PM till sold out.">
+<meta property="og:description" content="Made-to-order hand rolls in Santa Cruz. Mon &amp; Tue at Ulterior, Thu &amp; Fri at Madson Wines. 5 PM till sold out.">
 <meta property="og:image" content="https://sidepiecesc.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +31,7 @@
   /* failsafe: if the motion libraries never arrive, show the page as-is */
   setTimeout(function(){if(!h.classList.contains('ready'))h.classList.remove('m');},4500);
 })(document.documentElement)</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" integrity="sha384-gNKFsxEO/HxWOwNuzDJ+LC49+5LQTHKAZjdsSKgbraM36zXn2VDakftLnW9c7W3t" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
@@ -148,15 +152,24 @@
   .sourced::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(31,27,22,.9) 0%,rgba(31,27,22,.6) 40%,rgba(31,27,22,0) 78%)}
   .sourced h2{position:relative;z-index:1;font-size:clamp(52px,8.4vw,164px);max-width:17ch;padding:0 var(--gut) clamp(48px,9vh,110px)}
 
-  /* ---------- when & where ---------- */
-  .visit{padding:clamp(100px,17vh,210px) var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:72px clamp(40px,6vw,120px)}
-  .visit .v{font-size:clamp(52px,7.6vw,146px)}
+  /* ---------- when & where: two rooms ---------- */
+  .visit{padding:clamp(100px,17vh,210px) var(--gut)}
+  .visit > h2{font-size:clamp(64px,11vw,210px);margin-bottom:clamp(56px,9vh,120px)}
+  .visit > .lede{font-size:clamp(17px,1.3vw,20px);max-width:40ch;margin:calc(clamp(56px,9vh,120px) * -.55) 0 clamp(56px,9vh,120px)}
+  .rooms{display:grid;grid-template-columns:1fr 1fr;gap:72px clamp(40px,6vw,120px)}
+  .room{border-top:1.5px solid var(--ink);padding-top:clamp(28px,4vh,44px)}
+  .room .logo{height:clamp(84px,9vw,124px);display:flex;align-items:flex-end;margin-bottom:clamp(30px,5vh,52px)}
+  .room .logo img{height:100%;width:auto}
+  .room .logo .ult{height:56%}
+  .room .v{font-size:clamp(48px,6.2vw,120px)}
+  .room .hrs{font-size:clamp(17px,1.3vw,20px);font-weight:600;margin-top:18px}
+  .room .blurb{font-size:clamp(17px,1.3vw,20px);line-height:1.55;margin-top:18px;max-width:38ch}
   .visit .sub{font-size:clamp(17px,1.3vw,20px);margin-top:22px;max-width:34ch}
   .visit .sub a{border-bottom:1.5px solid var(--accent);padding-bottom:2px;transition:color .25s}
   .visit .sub a:hover{color:var(--accent)}
   .visit .arw{display:inline-block;transition:transform .35s var(--ease)}
   .visit .sub a:hover .arw{transform:translate(3px,-3px)}
-  @media (max-width:820px){ .visit{grid-template-columns:1fr;gap:64px} }
+  @media (max-width:820px){ .rooms{grid-template-columns:1fr;gap:80px} }
 
   /* ---------- footer ---------- */
   footer{background:var(--ink);color:var(--paper);padding:clamp(80px,12vh,140px) var(--gut) 36px;overflow:hidden}
@@ -218,7 +231,7 @@
       <span class="ln"><b>waits for</b></span>
       <span class="ln"><b>no one<em>.</em></b></span>
     </h1>
-    <p class="hero-meta"><span>Made-to-order hand roll bar</span><a href="#visit"><span data-roll>Thurs &amp; Fri, 5 PM till sold out</span></a></p>
+    <p class="hero-meta"><span>Made-to-order hand roll bar</span><a href="#visit"><span data-roll>Mon &amp; Tue at Ulterior</span></a><a href="#visit"><span data-roll>Thu &amp; Fri at Madson</span></a></p>
   </div>
   <figure class="hero-photo lift">
     <img src="img/hero-1280.jpg" srcset="img/hero-800.jpg 800w, img/hero-1280.jpg 1280w" sizes="(min-width:900px) 45vw, 100vw" width="1280" height="1920" fetchpriority="high" alt="Two hands with red nails and silver rings resting on a whole tuna">
@@ -242,7 +255,7 @@
   </h2>
 
   <div class="fade">
-    <p class="note"><strong>The Thursday list.</strong> The board changes every week. Get it in your inbox Thursday morning, before the first roll goes out.</p>
+    <p class="note"><strong>The weekly list.</strong> The board changes every week. Get it in your inbox before the first roll goes out.</p>
 
     <!-- target="_blank" is the no-JS fallback: if the script fails the form
          still submits rather than dead-ending. Keep it. -->
@@ -266,7 +279,7 @@
          false, since nobody is on the list until they click the confirmation link. -->
     <div class="done" id="tl-done" aria-live="polite">
       <p class="dlabel an">Added<em>.</em></p>
-      <p class="dnote">The next list goes out Thursday morning.</p>
+      <p class="dnote">Watch your inbox for the weekly list.</p>
     </div>
   </div>
 </section>
@@ -277,13 +290,23 @@
 </section>
 
 <section class="visit" id="visit">
-  <div>
-    <p class="v an" data-split>Thurs &amp; Fri<br>5 PM till<br>sold out</p>
-    <p class="sub fade">Walk up. We roll until the fish runs out.</p>
-  </div>
-  <div>
-    <p class="v an" data-split>Madson Wines</p>
-    <p class="sub fade"><a href="https://www.google.com/maps/search/?api=1&amp;query=328+Ingalls+St+Ste+G+Santa+Cruz+CA+95060" target="_blank" rel="noopener"><span data-roll>328 Ingalls St, Ste G, Santa Cruz</span> <span class="arw">&#8599;</span></a></p>
+  <h2 class="an" data-split aria-label="Two rooms."><span class="ln"><b>Two rooms<em>.</em></b></span></h2>
+  <p class="lede fade">Same rolls, same hands, four nights a week. Walk up, sit down, and we roll until the fish runs out.</p>
+  <div class="rooms">
+    <article class="room">
+      <div class="logo fade"><img class="ult" src="img/ulterior-logo.png" width="717" height="187" alt="Ulterior"></div>
+      <p class="v an" data-split>Mon &amp; Tue</p>
+      <p class="hrs fade">5 PM till sold out</p>
+      <p class="blurb fade">Upstairs and out of sight, hidden above Motiv. Knock, come up, and take a seat. Two nights a week we take over the room and hand you rolls one at a time, plus a few things we only make for the night.</p>
+      <p class="sub fade"><a href="https://www.google.com/maps/search/?api=1&amp;query=110+Pearl+Alley+Santa+Cruz+CA+95060" target="_blank" rel="noopener"><span data-roll>110 Pearl Alley, Santa Cruz</span> <span class="arw">&#8599;</span></a></p>
+    </article>
+    <article class="room">
+      <div class="logo fade"><img src="img/madson-logo.svg" width="487" height="388" alt="Madson Wines"></div>
+      <p class="v an" data-split>Thu &amp; Fri</p>
+      <p class="hrs fade">5 PM till sold out</p>
+      <p class="blurb fade">Where it started. Madson farms its Santa Cruz Mountains vineyards organically and ferments with wild yeast. We set up in their tasting room on Ingalls Street and roll for you, glass in hand.</p>
+      <p class="sub fade"><a href="https://www.google.com/maps/search/?api=1&amp;query=328+Ingalls+St+Ste+G+Santa+Cruz+CA+95060" target="_blank" rel="noopener"><span data-roll>328 Ingalls St, Ste G, Santa Cruz</span> <span class="arw">&#8599;</span></a></p>
+    </article>
   </div>
 </section>
 
@@ -299,9 +322,9 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous"></script>
 <script>
 /* link roll on hover: pure CSS once the text is split, so it runs with or without GSAP */
 document.querySelectorAll('[data-roll]').forEach(function(el){
